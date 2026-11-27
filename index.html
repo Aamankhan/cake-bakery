@@ -1,0 +1,2269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Qwen Cake Bakery — Artisan Cake Bakery | Crafted with Love, Baked to Perfection</title>
+<meta name="description" content="Qwen Cake Bakery is a luxury artisan cake bakery crafting hand-made birthday cakes, wedding cakes, cupcakes and pastries with the finest ingredients." />
+
+<!-- Google Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+
+<!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+/* =========================================
+   RESET & BASE
+========================================= */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --cream: #FAF6F0;
+  --cream-deep: #F3EBDD;
+  --ivory: #FFFBF5;
+  --chocolate: #2C1810;
+  --chocolate-light: #4A3226;
+  --brown-soft: #5C4033;
+  --gold: #C9A961;
+  --gold-dark: #B8935A;
+  --gold-light: #E5D4A8;
+  --text-dark: #1A1208;
+  --text-muted: #7A6A5A;
+  --text-soft: #9A8A7A;
+  --shadow-soft: 0 10px 40px rgba(44, 24, 16, 0.08);
+  --shadow-medium: 0 20px 60px rgba(44, 24, 16, 0.12);
+  --shadow-gold: 0 10px 30px rgba(201, 169, 97, 0.25);
+  --transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --transition-slow: all 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  color: var(--text-dark);
+  background-color: var(--cream);
+  line-height: 1.7;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, h5 {
+  font-family: 'Playfair Display', serif;
+  font-weight: 500;
+  line-height: 1.2;
+  color: var(--chocolate);
+  letter-spacing: -0.01em;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+  transition: var(--transition);
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+/* =========================================
+   UTILITIES
+========================================= */
+.container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+.section {
+  padding: 7rem 0;
+  position: relative;
+}
+
+.section-header {
+  text-align: center;
+  margin-bottom: 4rem;
+}
+
+.section-subtitle {
+  display: inline-block;
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 1.1rem;
+  color: var(--gold-dark);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+  font-weight: 500;
+}
+
+.section-title {
+  font-size: clamp(2rem, 4vw, 3rem);
+  margin-bottom: 1.5rem;
+  position: relative;
+}
+
+.section-description {
+  max-width: 600px;
+  margin: 0 auto;
+  color: var(--text-muted);
+  font-size: 1.05rem;
+}
+
+/* Gold Divider Ornament */
+.divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 1.5rem auto;
+  width: 140px;
+}
+
+.divider::before,
+.divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+
+.divider-icon {
+  color: var(--gold);
+  font-size: 0.8rem;
+  padding: 0 0.8rem;
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 1rem 2.2rem;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  border-radius: 2px;
+  transition: var(--transition);
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-gold {
+  background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
+  color: var(--ivory);
+  border: 1px solid var(--gold);
+  box-shadow: var(--shadow-gold);
+}
+
+.btn-gold:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 15px 40px rgba(201, 169, 97, 0.4);
+  background: linear-gradient(135deg, var(--gold-dark) 0%, var(--gold) 100%);
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--ivory);
+  border: 1px solid rgba(255, 251, 245, 0.5);
+}
+
+.btn-outline:hover {
+  background: var(--ivory);
+  color: var(--chocolate);
+  border-color: var(--ivory);
+}
+
+.btn-dark {
+  background: var(--chocolate);
+  color: var(--ivory);
+  border: 1px solid var(--chocolate);
+}
+
+.btn-dark:hover {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: var(--ivory);
+  transform: translateY(-2px);
+}
+
+/* Scroll Animations */
+.fade-in {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 1s ease, transform 1s ease;
+}
+
+.fade-in.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.fade-in-left {
+  opacity: 0;
+  transform: translateX(-40px);
+  transition: opacity 1s ease, transform 1s ease;
+}
+
+.fade-in-left.visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.fade-in-right {
+  opacity: 0;
+  transform: translateX(40px);
+  transition: opacity 1s ease, transform 1s ease;
+}
+
+.fade-in-right.visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* =========================================
+   NAVIGATION
+========================================= */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  padding: 1.5rem 0;
+  transition: var(--transition);
+  background: transparent;
+}
+
+.navbar.scrolled {
+  background: rgba(250, 246, 240, 0.97);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  padding: 1rem 0;
+  box-shadow: 0 2px 20px rgba(44, 24, 16, 0.06);
+}
+
+.nav-container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.nav-logo {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  font-family: 'Playfair Display', serif;
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--ivory);
+  transition: var(--transition);
+}
+
+.navbar.scrolled .nav-logo {
+  color: var(--chocolate);
+}
+
+.nav-logo-icon {
+  width: 38px;
+  height: 38px;
+  background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ivory);
+  font-size: 1rem;
+  box-shadow: 0 4px 15px rgba(201, 169, 97, 0.4);
+}
+
+.nav-logo span {
+  font-style: italic;
+  color: var(--gold);
+}
+
+.navbar.scrolled .nav-logo span {
+  color: var(--gold-dark);
+}
+
+.nav-menu {
+  display: flex;
+  align-items: center;
+  gap: 2.5rem;
+  list-style: none;
+}
+
+.nav-link {
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ivory);
+  position: relative;
+  padding: 0.3rem 0;
+}
+
+.navbar.scrolled .nav-link {
+  color: var(--chocolate);
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 1px;
+  background: var(--gold);
+  transition: var(--transition);
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+  width: 100%;
+}
+
+.nav-link:hover {
+  color: var(--gold);
+}
+
+.navbar.scrolled .nav-link:hover {
+  color: var(--gold-dark);
+}
+
+.nav-cta {
+  padding: 0.7rem 1.5rem;
+  background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
+  color: var(--ivory) !important;
+  border-radius: 2px;
+  font-size: 0.8rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  box-shadow: var(--shadow-gold);
+}
+
+.nav-cta:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(201, 169, 97, 0.4);
+}
+
+.nav-cta::after {
+  display: none;
+}
+
+.nav-toggle {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  z-index: 1001;
+}
+
+.nav-toggle span {
+  width: 28px;
+  height: 2px;
+  background: var(--ivory);
+  transition: var(--transition);
+}
+
+.navbar.scrolled .nav-toggle span {
+  background: var(--chocolate);
+}
+
+.nav-toggle.active span:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.nav-toggle.active span:nth-child(2) {
+  opacity: 0;
+}
+
+.nav-toggle.active span:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+/* =========================================
+   HERO
+========================================= */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: var(--chocolate);
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background-image: url('https://images.unsplash.com/photo-1578985545062-69928b1d9587?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  transform: scale(1.1);
+  animation: heroZoom 20s ease-in-out infinite alternate;
+}
+
+@keyframes heroZoom {
+  from { transform: scale(1.1); }
+  to { transform: scale(1.2); }
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    135deg,
+    rgba(44, 24, 16, 0.75) 0%,
+    rgba(44, 24, 16, 0.55) 50%,
+    rgba(44, 24, 16, 0.75) 100%
+  );
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  padding: 2rem;
+  max-width: 900px;
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 0.6rem 1.5rem;
+  background: rgba(201, 169, 97, 0.15);
+  border: 1px solid rgba(201, 169, 97, 0.4);
+  border-radius: 50px;
+  color: var(--gold-light);
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 1rem;
+  letter-spacing: 0.1em;
+  margin-bottom: 2rem;
+  backdrop-filter: blur(10px);
+  animation: fadeInDown 1s ease 0.2s both;
+}
+
+.hero-badge i {
+  color: var(--gold);
+  font-size: 0.7rem;
+}
+
+.hero-title {
+  font-size: clamp(2.5rem, 6vw, 5rem);
+  color: var(--ivory);
+  font-weight: 500;
+  line-height: 1.1;
+  margin-bottom: 1.5rem;
+  letter-spacing: -0.02em;
+  animation: fadeInUp 1s ease 0.4s both;
+}
+
+.hero-title em {
+  font-style: italic;
+  color: var(--gold);
+  font-weight: 400;
+}
+
+.hero-subtitle {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(1.1rem, 2vw, 1.4rem);
+  color: rgba(255, 251, 245, 0.85);
+  max-width: 600px;
+  margin: 0 auto 2.5rem;
+  font-style: italic;
+  line-height: 1.6;
+  animation: fadeInUp 1s ease 0.6s both;
+}
+
+.hero-buttons {
+  display: flex;
+  gap: 1.2rem;
+  justify-content: center;
+  flex-wrap: wrap;
+  animation: fadeInUp 1s ease 0.8s both;
+}
+
+.hero-scroll {
+  position: absolute;
+  bottom: 2.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  color: var(--gold);
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.8rem;
+  animation: fadeInUp 1s ease 1s both;
+  z-index: 2;
+}
+
+.hero-scroll-line {
+  width: 1px;
+  height: 40px;
+  background: linear-gradient(180deg, var(--gold), transparent);
+  animation: scrollLine 2s ease-in-out infinite;
+}
+
+@keyframes scrollLine {
+  0%, 100% { transform: scaleY(1); opacity: 1; }
+  50% { transform: scaleY(0.5); opacity: 0.5; }
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInDown {
+  from { opacity: 0; transform: translateY(-30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* =========================================
+   ABOUT
+========================================= */
+.about {
+  background: var(--ivory);
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5rem;
+  align-items: center;
+}
+
+.about-image {
+  position: relative;
+}
+
+.about-image-main {
+  border-radius: 4px;
+  overflow: hidden;
+  box-shadow: var(--shadow-medium);
+  position: relative;
+}
+
+.about-image-main img {
+  width: 100%;
+  height: 550px;
+  object-fit: cover;
+  transition: transform 1s ease;
+}
+
+.about-image-main:hover img {
+  transform: scale(1.05);
+}
+
+.about-image-accent {
+  position: absolute;
+  bottom: -40px;
+  right: -40px;
+  width: 200px;
+  height: 200px;
+  border-radius: 4px;
+  overflow: hidden;
+  border: 8px solid var(--ivory);
+  box-shadow: var(--shadow-soft);
+}
+
+.about-image-accent img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.about-badge {
+  position: absolute;
+  top: 30px;
+  left: -30px;
+  background: var(--chocolate);
+  color: var(--gold);
+  padding: 1.5rem;
+  border-radius: 4px;
+  text-align: center;
+  box-shadow: var(--shadow-medium);
+  z-index: 2;
+}
+
+.about-badge-number {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.5rem;
+  font-weight: 600;
+  line-height: 1;
+  display: block;
+}
+
+.about-badge-text {
+  font-size: 0.7rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--ivory);
+  margin-top: 0.3rem;
+}
+
+.about-content {
+  padding: 1rem 0;
+}
+
+.about-content .section-subtitle {
+  text-align: left;
+}
+
+.about-content .section-title {
+  text-align: left;
+  font-size: clamp(2rem, 3.5vw, 2.8rem);
+}
+
+.about-content .divider {
+  margin: 1.5rem 0;
+  justify-content: flex-start;
+  width: 140px;
+}
+
+.about-text {
+  color: var(--text-muted);
+  font-size: 1.05rem;
+  margin-bottom: 1.5rem;
+  line-height: 1.8;
+}
+
+.about-features {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  margin: 2.5rem 0;
+}
+
+.about-feature {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.about-feature-icon {
+  width: 45px;
+  height: 45px;
+  background: var(--cream);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--gold-dark);
+  font-size: 1rem;
+  flex-shrink: 0;
+  border: 1px solid var(--gold-light);
+}
+
+.about-feature h4 {
+  font-size: 1rem;
+  margin-bottom: 0.2rem;
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+  color: var(--chocolate);
+}
+
+.about-feature p {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin: 0;
+}
+
+/* =========================================
+   SIGNATURE CAKES
+========================================= */
+.cakes {
+  background: var(--cream);
+}
+
+.cakes-filter {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 3.5rem;
+}
+
+.filter-btn {
+  padding: 0.7rem 1.5rem;
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  border: 1px solid transparent;
+  border-radius: 2px;
+  transition: var(--transition);
+  font-weight: 500;
+}
+
+.filter-btn:hover {
+  color: var(--chocolate);
+}
+
+.filter-btn.active {
+  background: var(--chocolate);
+  color: var(--gold);
+  border-color: var(--chocolate);
+}
+
+.cakes-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2rem;
+}
+
+.cake-card {
+  background: var(--ivory);
+  border-radius: 4px;
+  overflow: hidden;
+  box-shadow: var(--shadow-soft);
+  transition: var(--transition);
+  position: relative;
+}
+
+.cake-card:hover {
+  transform: translateY(-8px);
+  box-shadow: var(--shadow-medium);
+}
+
+.cake-image {
+  position: relative;
+  overflow: hidden;
+  height: 300px;
+}
+
+.cake-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.8s ease;
+}
+
+.cake-card:hover .cake-image img {
+  transform: scale(1.08);
+}
+
+.cake-category {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  background: rgba(44, 24, 16, 0.85);
+  color: var(--gold);
+  padding: 0.4rem 0.9rem;
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  border-radius: 2px;
+  backdrop-filter: blur(10px);
+}
+
+.cake-content {
+  padding: 1.8rem;
+}
+
+.cake-name {
+  font-size: 1.3rem;
+  margin-bottom: 0.5rem;
+  font-weight: 500;
+}
+
+.cake-description {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  margin-bottom: 1.2rem;
+  line-height: 1.6;
+  min-height: 48px;
+}
+
+.cake-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 1.2rem;
+  border-top: 1px solid var(--cream-deep);
+}
+
+.cake-price {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.4rem;
+  color: var(--gold-dark);
+  font-weight: 600;
+}
+
+.cake-price span {
+  font-size: 0.85rem;
+  color: var(--text-soft);
+  font-family: 'Inter', sans-serif;
+  font-weight: 400;
+}
+
+.cake-order {
+  width: 40px;
+  height: 40px;
+  background: var(--cream);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--chocolate);
+  transition: var(--transition);
+  border: 1px solid var(--cream-deep);
+}
+
+.cake-order:hover {
+  background: var(--gold);
+  color: var(--ivory);
+  border-color: var(--gold);
+  transform: rotate(-45deg);
+}
+
+/* =========================================
+   CUSTOM CAKE ORDER
+========================================= */
+.custom-order {
+  background: linear-gradient(135deg, var(--chocolate) 0%, #1A0E08 100%);
+  color: var(--ivory);
+  position: relative;
+  overflow: hidden;
+}
+
+.custom-order::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  right: -20%;
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(201, 169, 97, 0.08) 0%, transparent 70%);
+  border-radius: 50%;
+}
+
+.custom-order::after {
+  content: '';
+  position: absolute;
+  bottom: -50%;
+  left: -20%;
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(201, 169, 97, 0.08) 0%, transparent 70%);
+  border-radius: 50%;
+}
+
+.custom-order .section-subtitle {
+  color: var(--gold);
+}
+
+.custom-order .section-title {
+  color: var(--ivory);
+}
+
+.custom-order .section-description {
+  color: rgba(255, 251, 245, 0.7);
+}
+
+.custom-order .divider::before,
+.custom-order .divider::after {
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+
+.order-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 4rem;
+  align-items: center;
+  position: relative;
+  z-index: 1;
+}
+
+.order-info h3 {
+  font-size: 2rem;
+  color: var(--ivory);
+  margin-bottom: 1rem;
+}
+
+.order-info h3 em {
+  color: var(--gold);
+  font-style: italic;
+}
+
+.order-info p {
+  color: rgba(255, 251, 245, 0.7);
+  margin-bottom: 2rem;
+  line-height: 1.8;
+}
+
+.order-steps {
+  list-style: none;
+}
+
+.order-step {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.2rem;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid rgba(201, 169, 97, 0.15);
+}
+
+.order-step:last-child {
+  border-bottom: none;
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+
+.order-step-number {
+  width: 40px;
+  height: 40px;
+  background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
+  color: var(--chocolate);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Playfair Display', serif;
+  font-weight: 600;
+  font-size: 1rem;
+  flex-shrink: 0;
+}
+
+.order-step-content h4 {
+  color: var(--ivory);
+  font-family: 'Inter', sans-serif;
+  font-size: 1rem;
+  font-weight: 600;
+  margin-bottom: 0.3rem;
+}
+
+.order-step-content p {
+  color: rgba(255, 251, 245, 0.6);
+  font-size: 0.9rem;
+  margin: 0;
+}
+
+.order-form {
+  background: rgba(255, 251, 245, 0.03);
+  border: 1px solid rgba(201, 169, 97, 0.2);
+  border-radius: 4px;
+  padding: 2.5rem;
+  backdrop-filter: blur(10px);
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.2rem;
+  margin-bottom: 1.2rem;
+}
+
+.form-group {
+  margin-bottom: 1.2rem;
+}
+
+.form-group label {
+  display: block;
+  font-size: 0.75rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 0.6rem;
+  font-weight: 500;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 0.9rem 1rem;
+  background: rgba(255, 251, 245, 0.05);
+  border: 1px solid rgba(201, 169, 97, 0.2);
+  border-radius: 2px;
+  color: var(--ivory);
+  font-family: 'Inter', sans-serif;
+  font-size: 0.95rem;
+  transition: var(--transition);
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+  color: rgba(255, 251, 245, 0.3);
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: var(--gold);
+  background: rgba(255, 251, 245, 0.08);
+  box-shadow: 0 0 0 3px rgba(201, 169, 97, 0.1);
+}
+
+.form-group select {
+  appearance: none;
+  -webkit-appearance: none;
+  background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23C9A961' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+  background-repeat: no-repeat;
+  background-position: right 1rem center;
+  background-size: 16px;
+  padding-right: 2.5rem;
+}
+
+.form-group select option {
+  background: var(--chocolate);
+  color: var(--ivory);
+}
+
+.form-group textarea {
+  resize: vertical;
+  min-height: 100px;
+}
+
+.form-submit {
+  width: 100%;
+  margin-top: 0.5rem;
+}
+
+/* =========================================
+   WHY CHOOSE US
+========================================= */
+.why-us {
+  background: var(--ivory);
+}
+
+.why-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 2rem;
+}
+
+.why-card {
+  text-align: center;
+  padding: 2.5rem 1.5rem;
+  background: var(--cream);
+  border-radius: 4px;
+  transition: var(--transition);
+  border: 1px solid transparent;
+  position: relative;
+}
+
+.why-card:hover {
+  transform: translateY(-8px);
+  background: var(--ivory);
+  border-color: var(--gold-light);
+  box-shadow: var(--shadow-medium);
+}
+
+.why-icon {
+  width: 80px;
+  height: 80px;
+  background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 1.5rem;
+  color: var(--ivory);
+  font-size: 1.6rem;
+  box-shadow: var(--shadow-gold);
+  transition: var(--transition);
+}
+
+.why-card:hover .why-icon {
+  transform: scale(1.1) rotate(-5deg);
+}
+
+.why-card h3 {
+  font-size: 1.3rem;
+  margin-bottom: 0.8rem;
+  font-weight: 500;
+}
+
+.why-card p {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  line-height: 1.7;
+}
+
+/* =========================================
+   GALLERY
+========================================= */
+.gallery {
+  background: var(--cream);
+}
+
+.gallery-masonry {
+  column-count: 4;
+  column-gap: 1.2rem;
+}
+
+.gallery-item {
+  break-inside: avoid;
+  margin-bottom: 1.2rem;
+  border-radius: 4px;
+  overflow: hidden;
+  position: relative;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.gallery-item img {
+  width: 100%;
+  height: auto;
+  display: block;
+  transition: transform 0.8s ease;
+}
+
+.gallery-item:hover img {
+  transform: scale(1.05);
+}
+
+.gallery-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 50%, rgba(44, 24, 16, 0.85) 100%);
+  display: flex;
+  align-items: flex-end;
+  padding: 1.5rem;
+  opacity: 0;
+  transition: var(--transition);
+}
+
+.gallery-item:hover .gallery-overlay {
+  opacity: 1;
+}
+
+.gallery-overlay-content {
+  color: var(--ivory);
+  transform: translateY(20px);
+  transition: var(--transition);
+}
+
+.gallery-item:hover .gallery-overlay-content {
+  transform: translateY(0);
+}
+
+.gallery-overlay h4 {
+  color: var(--ivory);
+  font-size: 1.2rem;
+  margin-bottom: 0.3rem;
+}
+
+.gallery-overlay p {
+  color: var(--gold);
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+}
+
+/* =========================================
+   TESTIMONIALS
+========================================= */
+.testimonials {
+  background: var(--ivory);
+}
+
+.testimonials-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+}
+
+.testimonial-card {
+  background: var(--cream);
+  padding: 2.5rem;
+  border-radius: 4px;
+  position: relative;
+  transition: var(--transition);
+  border: 1px solid transparent;
+}
+
+.testimonial-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--gold-light);
+  box-shadow: var(--shadow-soft);
+}
+
+.testimonial-quote {
+  position: absolute;
+  top: 1.5rem;
+  right: 1.5rem;
+  font-family: 'Playfair Display', serif;
+  font-size: 4rem;
+  color: var(--gold-light);
+  line-height: 1;
+  opacity: 0.5;
+}
+
+.testimonial-stars {
+  color: var(--gold);
+  margin-bottom: 1.2rem;
+  font-size: 0.9rem;
+  letter-spacing: 0.1em;
+}
+
+.testimonial-text {
+  color: var(--text-dark);
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.15rem;
+  font-style: italic;
+  line-height: 1.7;
+  margin-bottom: 1.5rem;
+  position: relative;
+  z-index: 1;
+}
+
+.testimonial-author {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--cream-deep);
+}
+
+.testimonial-avatar {
+  width: 55px;
+  height: 55px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 2px solid var(--gold);
+  flex-shrink: 0;
+}
+
+.testimonial-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.testimonial-info h4 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.1rem;
+  margin-bottom: 0.2rem;
+  color: var(--chocolate);
+}
+
+.testimonial-info p {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin: 0;
+}
+
+/* =========================================
+   CONTACT
+========================================= */
+.contact {
+  background: var(--cream);
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  margin-bottom: 3rem;
+}
+
+.contact-info {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.contact-info h3 {
+  font-size: 2rem;
+  margin-bottom: 0.5rem;
+}
+
+.contact-info > p {
+  color: var(--text-muted);
+  margin-bottom: 1rem;
+  line-height: 1.8;
+}
+
+.contact-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.2rem;
+  padding: 1.2rem;
+  background: var(--ivory);
+  border-radius: 4px;
+  transition: var(--transition);
+  border: 1px solid transparent;
+}
+
+.contact-item:hover {
+  border-color: var(--gold-light);
+  transform: translateX(5px);
+}
+
+.contact-item-icon {
+  width: 50px;
+  height: 50px;
+  background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ivory);
+  font-size: 1.1rem;
+  flex-shrink: 0;
+  box-shadow: var(--shadow-gold);
+}
+
+.contact-item-content h4 {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.75rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--gold-dark);
+  margin-bottom: 0.3rem;
+  font-weight: 600;
+}
+
+.contact-item-content p,
+.contact-item-content a {
+  color: var(--chocolate);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.contact-item-content a:hover {
+  color: var(--gold-dark);
+}
+
+.contact-buttons {
+  display: flex;
+  gap: 1rem;
+  margin-top: 1rem;
+  flex-wrap: wrap;
+}
+
+.btn-whatsapp {
+  background: #25D366;
+  color: white;
+  border-color: #25D366;
+}
+
+.btn-whatsapp:hover {
+  background: #1DA851;
+  border-color: #1DA851;
+  color: white;
+  transform: translateY(-2px);
+}
+
+.contact-map {
+  border-radius: 4px;
+  overflow: hidden;
+  box-shadow: var(--shadow-soft);
+  height: 100%;
+  min-height: 450px;
+  position: relative;
+}
+
+.contact-map iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  filter: sepia(15%) saturate(85%);
+}
+
+.instagram-feed {
+  margin-top: 2rem;
+}
+
+.instagram-feed h3 {
+  text-align: center;
+  font-size: 1.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.instagram-feed h3 i {
+  color: var(--gold);
+  margin-right: 0.5rem;
+}
+
+.instagram-feed-subtitle {
+  text-align: center;
+  color: var(--text-muted);
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  margin-bottom: 2rem;
+  font-size: 1.05rem;
+}
+
+.instagram-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 0.8rem;
+}
+
+.instagram-item {
+  aspect-ratio: 1;
+  border-radius: 4px;
+  overflow: hidden;
+  position: relative;
+  cursor: pointer;
+}
+
+.instagram-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+
+.instagram-item:hover img {
+  transform: scale(1.1);
+}
+
+.instagram-item::after {
+  content: '\f16d';
+  font-family: 'Font Awesome 6 Brands';
+  position: absolute;
+  inset: 0;
+  background: rgba(44, 24, 16, 0.7);
+  color: var(--gold);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  opacity: 0;
+  transition: var(--transition);
+}
+
+.instagram-item:hover::after {
+  opacity: 1;
+}
+
+/* =========================================
+   FOOTER
+========================================= */
+.footer {
+  background: var(--chocolate);
+  color: var(--ivory);
+  padding: 4rem 0 2rem;
+  position: relative;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr 1.2fr;
+  gap: 3rem;
+  margin-bottom: 3rem;
+}
+
+.footer-brand h3 {
+  color: var(--ivory);
+  font-size: 1.8rem;
+  margin-bottom: 1rem;
+}
+
+.footer-brand h3 span {
+  color: var(--gold);
+  font-style: italic;
+}
+
+.footer-brand p {
+  color: rgba(255, 251, 245, 0.6);
+  font-size: 0.95rem;
+  line-height: 1.8;
+  margin-bottom: 1.5rem;
+}
+
+.footer-social {
+  display: flex;
+  gap: 0.8rem;
+}
+
+.footer-social a {
+  width: 40px;
+  height: 40px;
+  background: rgba(201, 169, 97, 0.1);
+  border: 1px solid rgba(201, 169, 97, 0.3);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--gold);
+  transition: var(--transition);
+}
+
+.footer-social a:hover {
+  background: var(--gold);
+  color: var(--chocolate);
+  transform: translateY(-3px);
+}
+
+.footer-col h4 {
+  color: var(--ivory);
+  font-family: 'Inter', sans-serif;
+  font-size: 0.85rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  margin-bottom: 1.5rem;
+  font-weight: 600;
+  position: relative;
+  padding-bottom: 0.8rem;
+}
+
+.footer-col h4::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 30px;
+  height: 1px;
+  background: var(--gold);
+}
+
+.footer-col ul {
+  list-style: none;
+}
+
+.footer-col ul li {
+  margin-bottom: 0.8rem;
+}
+
+.footer-col ul li a {
+  color: rgba(255, 251, 245, 0.6);
+  font-size: 0.95rem;
+  transition: var(--transition);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.footer-col ul li a:hover {
+  color: var(--gold);
+  transform: translateX(5px);
+}
+
+.footer-newsletter p {
+  color: rgba(255, 251, 245, 0.6);
+  font-size: 0.95rem;
+  margin-bottom: 1.2rem;
+  line-height: 1.7;
+}
+
+.newsletter-form {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.newsletter-form input {
+  flex: 1;
+  padding: 0.8rem 1rem;
+  background: rgba(255, 251, 245, 0.05);
+  border: 1px solid rgba(201, 169, 97, 0.2);
+  border-radius: 2px;
+  color: var(--ivory);
+  font-family: inherit;
+  font-size: 0.9rem;
+}
+
+.newsletter-form input::placeholder {
+  color: rgba(255, 251, 245, 0.3);
+}
+
+.newsletter-form input:focus {
+  outline: none;
+  border-color: var(--gold);
+}
+
+.newsletter-form button {
+  padding: 0 1.2rem;
+  background: var(--gold);
+  color: var(--chocolate);
+  border-radius: 2px;
+  transition: var(--transition);
+}
+
+.newsletter-form button:hover {
+  background: var(--gold-dark);
+  color: var(--ivory);
+}
+
+.footer-bottom {
+  padding-top: 2rem;
+  border-top: 1px solid rgba(201, 169, 97, 0.15);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  color: rgba(255, 251, 245, 0.5);
+  font-size: 0.85rem;
+}
+
+.footer-bottom a {
+  color: var(--gold);
+}
+
+/* =========================================
+   SCROLL TO TOP
+========================================= */
+.scroll-top {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  width: 50px;
+  height: 50px;
+  background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
+  color: var(--ivory);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(20px);
+  transition: var(--transition);
+  z-index: 999;
+  box-shadow: var(--shadow-gold);
+}
+
+.scroll-top.visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.scroll-top:hover {
+  transform: translateY(-5px);
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+@media (max-width: 1024px) {
+  .about-grid,
+  .order-grid,
+  .contact-grid {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+
+  .about-image-accent {
+    right: 20px;
+    bottom: -30px;
+    width: 160px;
+    height: 160px;
+  }
+
+  .about-badge {
+    left: 20px;
+  }
+
+  .gallery-masonry {
+    column-count: 3;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+  }
+
+  .instagram-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .section {
+    padding: 5rem 0;
+  }
+
+  .container {
+    padding: 0 1.5rem;
+  }
+
+  .nav-menu {
+    position: fixed;
+    top: 0;
+    right: -100%;
+    width: 80%;
+    max-width: 350px;
+    height: 100vh;
+    background: var(--ivory);
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 2rem;
+    transition: var(--transition-slow);
+    box-shadow: -10px 0 40px rgba(44, 24, 16, 0.15);
+  }
+
+  .nav-menu.active {
+    right: 0;
+  }
+
+  .nav-menu .nav-link,
+  .nav-menu .nav-cta {
+    color: var(--chocolate) !important;
+    font-size: 1rem;
+  }
+
+  .nav-toggle {
+    display: flex;
+  }
+
+  .hero-buttons {
+    flex-direction: column;
+    width: 100%;
+    max-width: 280px;
+    margin: 0 auto;
+  }
+
+  .hero-buttons .btn {
+    width: 100%;
+  }
+
+  .about-features {
+    grid-template-columns: 1fr;
+  }
+
+  .about-image-main img {
+    height: 400px;
+  }
+
+  .cakes-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+
+  .order-form {
+    padding: 1.5rem;
+  }
+
+  .gallery-masonry {
+    column-count: 2;
+  }
+
+  .testimonials-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .instagram-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .footer-col h4::after {
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  .footer-social {
+    justify-content: center;
+  }
+
+  .footer-bottom {
+    justify-content: center;
+    text-align: center;
+  }
+
+  .contact-buttons {
+    justify-content: center;
+  }
+
+  .contact-info {
+    text-align: center;
+  }
+
+  .contact-item {
+    text-align: left;
+  }
+}
+
+@media (max-width: 480px) {
+  .gallery-masonry {
+    column-count: 1;
+  }
+
+  .instagram-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .about-badge {
+    padding: 1rem;
+  }
+
+  .about-badge-number {
+    font-size: 2rem;
+  }
+}
+</style>
+
+<style>
+:root{--gold:#c5a36a;--gold-dark:#8b6838;--cream:#f8f3eb;--ivory:#fffdf8;--chocolate:#302018} .nav-logo{white-space:nowrap;gap:.4rem}.nav-logo span:not(.nav-logo-icon){font-size:.85em}.nav-menu{gap:1.5rem}.hero-overlay{background:linear-gradient(90deg,rgba(25,14,9,.86),rgba(25,14,9,.52),rgba(25,14,9,.22))}.hero-content{text-align:left;margin-right:auto;margin-left:max(4%,calc((100vw - 1200px)/2));max-width:760px}.hero-subtitle{margin-left:0}.hero-buttons{justify-content:flex-start}.hero-title{font-size:clamp(3rem,6.5vw,6rem)}.hero{min-height:100svh}.hero-badge{border-radius:2px}.btn-gold{color:#24170f;background:#d8bb82}.cake-card,.why-card,.order-form,.gallery-item,.testimonial-card{border-radius:12px}.cake-image{height:290px}.cake-price{color:#795327}.cakes-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.cake-card[hidden]{display:none}.form-row .form-group{margin-bottom:0}.form-row{gap:1rem}.gallery-item button{display:block;width:100%;text-align:left}.gallery-item img{aspect-ratio:4/5;object-fit:cover}.gallery-item:nth-child(3n) img{aspect-ratio:1/1}.gallery-overlay{pointer-events:none}.gallery-masonry{column-count:3}.demo-note{font-size:.82rem;color:var(--text-muted);text-align:center;margin-top:1rem}.custom-order .demo-note{color:#e2cda8}.contact-map iframe{min-height:420px}.contact-map{background:#eadfce;display:grid;place-items:center}.contact-map p{padding:2rem;text-align:center}.nav-toggle.active span{background:var(--chocolate)}.nav-toggle{background:none;border:0}.scroll-top{right:1rem;bottom:1rem}.whatsapp-float{position:fixed;bottom:1rem;left:1rem;z-index:900;background:#302018;color:#fff;padding:.8rem 1.2rem;border-radius:40px;box-shadow:var(--shadow-medium)}dialog{border:0;border-radius:14px;background:var(--ivory);color:var(--chocolate);padding:1.5rem;max-width:min(90vw,650px);max-height:90vh;margin:auto;box-shadow:var(--shadow-medium)}dialog::backdrop{background:#20130dcc}dialog img{max-height:65vh;object-fit:contain;margin:auto}dialog pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;font-size:.9rem;margin:1rem 0}.dialog-close{float:right;font-size:1.5rem;padding:.2rem .6rem}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #b48b4e;outline-offset:4px}section{scroll-margin-top:90px}.fade-in,.fade-in-left,.fade-in-right{opacity:1;transform:none}.js .fade-in:not(.visible),.js .fade-in-left:not(.visible),.js .fade-in-right:not(.visible){opacity:0;transform:translateY(20px)}@media(max-width:1024px){.cakes-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.nav-menu{gap:1rem}}@media(max-width:768px){.hero-content{margin:0;text-align:center;padding:6rem 1.3rem 4rem}.hero-subtitle{margin-left:auto}.hero-buttons{justify-content:center}.hero-scroll{bottom:1rem}.hero-title{font-size:clamp(2.8rem,10vw,4rem)}.nav-logo{font-size:1.15rem}.nav-container{padding:0 1rem}.cakes-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}.cake-image{height:180px}.cake-content{padding:1rem}.cake-name{font-size:1.1rem}.cake-description{font-size:.8rem}.cake-price{font-size:1.1rem}.gallery-masonry{column-count:2}.section{padding:4rem 0}.section-header{margin-bottom:2rem}.order-grid{gap:2rem}.form-row{gap:1.2rem}.nav-menu{overflow:auto}.container{padding:0 1rem}}@media(max-width:390px){.cakes-grid{grid-template-columns:1fr}.cake-image{height:260px}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.js .fade-in:not(.visible),.js .fade-in-left:not(.visible),.js .fade-in-right:not(.visible){opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<!-- NAVIGATION -->
+<nav class="navbar" id="navbar">
+  <div class="nav-container">
+    <a href="#home" class="nav-logo">
+      <span class="nav-logo-icon"><i class="fas fa-birthday-cake"></i></span>
+      Qwen <span>Cake Bakery</span>
+    </a>
+    <ul class="nav-menu" id="navMenu">
+      <li><a href="#home" class="nav-link active">Home</a></li>
+      <li><a href="#about" class="nav-link">About</a></li>
+      <li><a href="#cakes" class="nav-link">Cakes</a></li>
+      <li><a href="#order" class="nav-link">Order</a></li>
+      <li><a href="#gallery" class="nav-link">Gallery</a></li>
+      <li><a href="#contact" class="nav-link">Contact</a></li>
+      <li><a href="#order" class="nav-link nav-cta">Order Now</a></li>
+    </ul>
+    <button type="button" class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="navMenu">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-badge">
+      <i class="fas fa-circle"></i>
+      Artisan Patisserie · Made with Love
+      <i class="fas fa-circle"></i>
+    </div>
+    <h1 class="hero-title">Crafted with <em>Love</em>,<br>Baked to <em>Perfection</em></h1>
+    <p class="hero-subtitle">Indulge in handcrafted cakes and pastries made with the finest ingredients — where every slice tells a story of passion and artistry.</p>
+    <div class="hero-buttons">
+      <a href="#order" class="btn btn-gold">
+        <i class="fas fa-birthday-cake"></i> Order Now
+      </a>
+      <a href="#cakes" class="btn btn-outline">
+        Explore Menu <i class="fas fa-arrow-right"></i>
+      </a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <span>Scroll</span>
+    <div class="hero-scroll-line"></div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="section about" id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-image fade-in-left">
+        <div class="about-badge">
+          <span class="about-badge-number">100%</span>
+          <span class="about-badge-text">Years of<br>Excellence</span>
+        </div>
+        <div class="about-image-main">
+          <img loading="lazy" src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" alt="Artisan baker crafting cakes" />
+        </div>
+        <div class="about-image-accent">
+          <img loading="lazy" src="https://images.unsplash.com/photo-1486427944299-d1955d23e34d?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Fresh pastries" />
+        </div>
+      </div>
+      <div class="about-content fade-in-right">
+        <span class="section-subtitle">Our Story</span>
+        <h2 class="section-title">A Legacy of <em>Artisan</em> Baking</h2>
+        <div class="divider">
+          <span class="divider-icon"><i class="fas fa-diamond"></i></span>
+        </div>
+        <p class="about-text">
+          At Qwen Cake Bakery, we believe that every celebration deserves a masterpiece. Our bakers have been crafting exquisite cakes and pastries using time-honored techniques and the finest ingredients sourced from around the world.
+        </p>
+        <p class="about-text">
+          From the delicate layers of our signature wedding cakes to the rich, velvety finish of our chocolate creations — each piece is a testament to our unwavering commitment to quality, artistry, and the pure joy of baking.
+        </p>
+        <div class="about-features">
+          <div class="about-feature">
+            <div class="about-feature-icon"><i class="fas fa-leaf"></i></div>
+            <div>
+              <h4>Pure Ingredients</h4>
+              <p>Natural, premium quality</p>
+            </div>
+          </div>
+          <div class="about-feature">
+            <div class="about-feature-icon"><i class="fas fa-award"></i></div>
+            <div>
+              <h4>Award Winning</h4>
+              <p>Recognized excellence</p>
+            </div>
+          </div>
+          <div class="about-feature">
+            <div class="about-feature-icon"><i class="fas fa-heart"></i></div>
+            <div>
+              <h4>Made with Love</h4>
+              <p>Passion in every bite</p>
+            </div>
+          </div>
+          <div class="about-feature">
+            <div class="about-feature-icon"><i class="fas fa-truck"></i></div>
+            <div>
+              <h4>Fresh Delivery</h4>
+              <p>Same-day service</p>
+            </div>
+          </div>
+        </div>
+        <a href="#cakes" class="btn btn-dark">
+          Discover Our Cakes <i class="fas fa-arrow-right"></i>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SIGNATURE CAKES -->
+<section class="section cakes" id="cakes">
+  <div class="container">
+    <div class="section-header fade-in">
+      <span class="section-subtitle">Our Collection</span>
+      <h2 class="section-title">Signature <em>Creations</em></h2>
+      <div class="divider">
+        <span class="divider-icon"><i class="fas fa-diamond"></i></span>
+      </div>
+      <p class="section-description">Explore our curated selection of handcrafted cakes, each designed to make your special moments unforgettable.</p>
+    </div>
+
+    <div class="cakes-filter fade-in">
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="birthday">Birthday</button>
+      <button class="filter-btn" data-filter="wedding">Wedding</button>
+      <button class="filter-btn" data-filter="custom">Custom</button>
+      <button class="filter-btn" data-filter="cupcakes">Cupcakes</button>
+      <button class="filter-btn" data-filter="pastries">Pastries</button>
+    </div>
+
+    <div class="cakes-grid" id="cakesGrid">
+      <div class="cake-card fade-in" data-category="wedding">
+        <div class="cake-image">
+          <img loading="lazy" src="https://images.unsplash.com/photo-1535254973040-607b474cb50d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Royal Wedding Cake" />
+          <span class="cake-category">Wedding</span>
+        </div>
+        <div class="cake-content">
+          <h3 class="cake-name">Royal Ivory Elegance</h3>
+          <p class="cake-description">Five-tier masterpiece adorned with hand-piped sugar flowers and edible gold leaf.</p>
+          <div class="cake-footer">
+            <div class="cake-price">₹4,500 <span>/ tier</span></div>
+            <a href="#order" class="cake-order"><i class="fas fa-arrow-right"></i></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="cake-card fade-in" data-category="birthday">
+        <div class="cake-image">
+          <img loading="lazy" src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Chocolate Dream Cake" />
+          <span class="cake-category">Birthday</span>
+        </div>
+        <div class="cake-content">
+          <h3 class="cake-name">Chocolate Dream Cascade</h3>
+          <p class="cake-description">Rich Belgian chocolate layers with velvety ganache and fresh berries.</p>
+          <div class="cake-footer">
+            <div class="cake-price">₹1,299</div>
+            <a href="#order" class="cake-order"><i class="fas fa-arrow-right"></i></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="cake-card fade-in" data-category="custom">
+        <div class="cake-image">
+          <img loading="lazy" src="https://images.unsplash.com/photo-1535141192574-5d4897c12636?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Rose Garden Cake" />
+          <span class="cake-category">Custom</span>
+        </div>
+        <div class="cake-content">
+          <h3 class="cake-name">Rose Garden Symphony</h3>
+          <p class="cake-description">Vanilla sponge infused with rosewater, topped with crystallized petals.</p>
+          <div class="cake-footer">
+            <div class="cake-price">₹1,899</div>
+            <a href="#order" class="cake-order"><i class="fas fa-arrow-right"></i></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="cake-card fade-in" data-category="cupcakes">
+        <div class="cake-image">
+          <img loading="lazy" src="https://images.unsplash.com/photo-1587668178277-295251f900ce?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Luxury Cupcakes" />
+          <span class="cake-category">Cupcakes</span>
+        </div>
+        <div class="cake-content">
+          <h3 class="cake-name">Golden Velvet Collection</h3>
+          <p class="cake-description">Box of 12 artisan cupcakes with Swiss meringue buttercream.</p>
+          <div class="cake-footer">
+            <div class="cake-price">₹999 <span>/ dozen</span></div>
+            <a href="#order" class="cake-order"><i class="fas fa-arrow-right"></i></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="cake-card fade-in" data-category="pastries">
+        <div class="cake-image">
+          <img loading="lazy" src="https://images.unsplash.com/photo-1550617931-e17a7b70dce2?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="French Macarons" />
+          <span class="cake-category">Pastries</span>
+        </div>
+        <div class="cake-content">
+          <h3 class="cake-name">Parisian Macarons</h3>
+          <p class="cake-description">Delicate almond macarons in six signature flavors, hand-crafted daily.</p>
+          <div class="cake-footer">
+            <div class="cake-price">₹799 <span>/ box</span></div>
+            <a href="#order" class="cake-order"><i class="fas fa-arrow-right"></i></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="cake-card fade-in" data-category="birthday">
+        <div class="cake-image">
+          <img loading="lazy" src="https://images.unsplash.com/photo-1562440499-64c9a111f713?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Strawberry Celebration" />
+          <span class="cake-category">Birthday</span>
+        </div>
+        <div class="cake-content">
+          <h3 class="cake-name">Strawberry Celebration</h3>
+          <p class="cake-description">Light vanilla sponge layered with fresh strawberries and chantilly cream.</p>
+          <div class="cake-footer">
+            <div class="cake-price">₹1,199</div>
+            <a href="#order" class="cake-order"><i class="fas fa-arrow-right"></i></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="cake-card fade-in" data-category="wedding">
+        <div class="cake-image">
+          <img loading="lazy" src="https://images.unsplash.com/photo-1623428187969-5da2dcea5eb3?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Champagne Wedding Cake" />
+          <span class="cake-category">Wedding</span>
+        </div>
+        <div class="cake-content">
+          <h3 class="cake-name">Champagne & Pearl</h3>
+          <p class="cake-description">Elegant three-tier cake with champagne buttercream and pearl details.</p>
+          <div class="cake-footer">
+            <div class="cake-price">₹3,999</div>
+            <a href="#order" class="cake-order"><i class="fas fa-arrow-right"></i></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="cake-card fade-in" data-category="pastries">
+        <div class="cake-image">
+          <img loading="lazy" src="https://images.unsplash.com/photo-1464195244916-405fa0a82545?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Artisan Croissants" />
+          <span class="cake-category">Pastries</span>
+        </div>
+        <div class="cake-content">
+          <h3 class="cake-name">Butter Croissants</h3>
+          <p class="cake-description">Flaky, golden French croissants made with imported European butter.</p>
+          <div class="cake-footer">
+            <div class="cake-price">₹599 <span>/ 6 pcs</span></div>
+            <a href="#order" class="cake-order"><i class="fas fa-arrow-right"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CUSTOM CAKE ORDER -->
+<section class="section custom-order" id="order">
+  <div class="container">
+    <div class="section-header fade-in">
+      <span class="section-subtitle">Bespoke Creations</span>
+      <h2 class="section-title">Design Your <em>Dream</em> Cake</h2>
+      <div class="divider">
+        <span class="divider-icon"><i class="fas fa-diamond"></i></span>
+      </div>
+      <p class="section-description">Tell us your vision and our master bakers will craft a one-of-a-kind creation for your special occasion.</p>
+    </div>
+
+    <div class="order-grid">
+      <div class="order-info fade-in-left">
+        <h3>A <em>Personalized</em> Experience</h3>
+        <p>Every custom cake begins with a conversation. Share your story, your theme, and your dreams — we'll bring them to life in sugar, butter, and flour.</p>
+        <ul class="order-steps">
+          <li class="order-step">
+            <div class="order-step-number">1</div>
+            <div class="order-step-content">
+              <h4>Share Your Vision</h4>
+              <p>Tell us about your event, theme, and flavor preferences.</p>
+            </div>
+          </li>
+          <li class="order-step">
+            <div class="order-step-number">2</div>
+            <div class="order-step-content">
+              <h4>Design Consultation</h4>
+              <p>Our designers create a custom sketch and quote for your approval.</p>
+            </div>
+          </li>
+          <li class="order-step">
+            <div class="order-step-number">3</div>
+            <div class="order-step-content">
+              <h4>Craft & Deliver</h4>
+              <p>We bake with love and deliver fresh to your celebration.</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <form class="order-form fade-in-right" id="orderForm"><div class="form-group"><label for="selectedCake">Selected cake (optional)</label><input id="selectedCake" placeholder="Choose from our collection or design your own"></div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="name">Full Name</label>
+            <input type="text" id="name" placeholder="Your name" required />
+          </div>
+          <div class="form-group">
+            <label for="phone">Phone Number</label>
+            <input type="tel" id="phone" placeholder="Your phone number" required />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="email">Email Address</label>
+          <input type="email" id="email" placeholder="you@example.com" required />
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="flavor">Cake Flavor</label>
+            <select id="flavor" required>
+              <option value="">Select flavor</option>
+              <option>Vanilla Bean</option>
+              <option>Belgian Chocolate</option>
+              <option>Red Velvet</option>
+              <option>Lemon Elderflower</option>
+              <option>Strawberry Champagne</option>
+              <option>Salted Caramel</option>
+              <option>Pistachio Rose</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="size">Cake Size</label>
+            <select id="size" required>
+              <option value="">Select size</option>
+              <option>6 inch (serves 8-10)</option>
+              <option>8 inch (serves 12-16)</option>
+              <option>10 inch (serves 20-25)</option>
+              <option>12 inch (serves 30-40)</option>
+              <option>Two-tier (serves 40-50)</option>
+              <option>Three-tier (serves 60-80)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="theme">Theme / Occasion</label>
+            <select id="theme" required>
+              <option value="">Select occasion</option>
+              <option>Birthday</option>
+              <option>Wedding</option>
+              <option>Anniversary</option>
+              <option>Baby Shower</option>
+              <option>Corporate Event</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="date">Delivery Date</label>
+            <input type="date" id="date" required />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="details">Design Details</label>
+          <textarea id="details" placeholder="Describe your dream cake — colors, design elements, special messages..." rows="4"></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-gold form-submit">
+          <i class="fas fa-paper-plane"></i> Review Request
+        </button>
+      <p class="demo-note">Review your request before sending. Availability and final pricing require confirmation.</p></form>
+    </div>
+  </div>
+</section>
+
+<!-- WHY CHOOSE US -->
+<section class="section why-us">
+  <div class="container">
+    <div class="section-header fade-in">
+      <span class="section-subtitle">Why Qwen Cake Bakery</span>
+      <h2 class="section-title">The <em>Art</em> of Excellence</h2>
+      <div class="divider">
+        <span class="divider-icon"><i class="fas fa-diamond"></i></span>
+      </div>
+      <p class="section-description">What sets us apart is our unwavering dedication to quality, craftsmanship, and creating moments that last a lifetime.</p>
+    </div>
+
+    <div class="why-grid">
+      <div class="why-card fade-in">
+        <div class="why-icon"><i class="fas fa-leaf"></i></div>
+        <h3>Fresh Ingredients</h3>
+        <p>We source only the finest natural ingredients — real butter, farm-fresh eggs, and premium chocolate — never artificial substitutes.</p>
+      </div>
+      <div class="why-card fade-in">
+        <div class="why-icon"><i class="fas fa-hand-sparkles"></i></div>
+        <h3>Handcrafted</h3>
+        <p>Every cake is meticulously crafted by hand by our master bakers, ensuring unparalleled quality and attention to detail.</p>
+      </div>
+      <div class="why-card fade-in">
+        <div class="why-icon"><i class="fas fa-truck-fast"></i></div>
+        <h3>Same-Day Delivery</h3>
+        <p>Ask about same-day delivery for selected cakes, subject to availability.</p>
+      </div>
+      <div class="why-card fade-in">
+        <div class="why-icon"><i class="fas fa-palette"></i></div>
+        <h3>Custom Designs</h3>
+        <p>From elegant weddings to whimsical birthdays, we bring your unique vision to life with bespoke designs.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section gallery" id="gallery"><div class="container"><div class="section-header fade-in"><span class="section-subtitle">Our portfolio</span><h2 class="section-title">A little <em>sweet inspiration</em></h2><div class="divider"><span class="divider-icon">◆</span></div><p class="section-description">A collection of beautiful creations for unforgettable moments.</p></div><div class="gallery-masonry"><div class="gallery-item fade-in"><button type="button" class="photo-open" aria-label="View Royal Wedding Cake"><img loading="lazy" src="https://images.unsplash.com/photo-1535254973040-607b474cb50d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Royal Wedding Cake"><span class="gallery-overlay"><span class="gallery-overlay-content">Royal Wedding Cake</span></span></button></div><div class="gallery-item fade-in"><button type="button" class="photo-open" aria-label="View Chocolate Dream Cake"><img loading="lazy" src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Chocolate Dream Cake"><span class="gallery-overlay"><span class="gallery-overlay-content">Chocolate Dream Cake</span></span></button></div><div class="gallery-item fade-in"><button type="button" class="photo-open" aria-label="View Rose Garden Cake"><img loading="lazy" src="https://images.unsplash.com/photo-1535141192574-5d4897c12636?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Rose Garden Cake"><span class="gallery-overlay"><span class="gallery-overlay-content">Rose Garden Cake</span></span></button></div><div class="gallery-item fade-in"><button type="button" class="photo-open" aria-label="View Luxury Cupcakes"><img loading="lazy" src="https://images.unsplash.com/photo-1587668178277-295251f900ce?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Luxury Cupcakes"><span class="gallery-overlay"><span class="gallery-overlay-content">Luxury Cupcakes</span></span></button></div><div class="gallery-item fade-in"><button type="button" class="photo-open" aria-label="View French Macarons"><img loading="lazy" src="https://images.unsplash.com/photo-1550617931-e17a7b70dce2?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="French Macarons"><span class="gallery-overlay"><span class="gallery-overlay-content">French Macarons</span></span></button></div><div class="gallery-item fade-in"><button type="button" class="photo-open" aria-label="View Strawberry Celebration"><img loading="lazy" src="https://images.unsplash.com/photo-1562440499-64c9a111f713?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Strawberry Celebration"><span class="gallery-overlay"><span class="gallery-overlay-content">Strawberry Celebration</span></span></button></div><div class="gallery-item fade-in"><button type="button" class="photo-open" aria-label="View Champagne Wedding Cake"><img loading="lazy" src="https://images.unsplash.com/photo-1623428187969-5da2dcea5eb3?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Champagne Wedding Cake"><span class="gallery-overlay"><span class="gallery-overlay-content">Champagne Wedding Cake</span></span></button></div><div class="gallery-item fade-in"><button type="button" class="photo-open" aria-label="View Artisan Croissants"><img loading="lazy" src="https://images.unsplash.com/photo-1464195244916-405fa0a82545?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Artisan Croissants"><span class="gallery-overlay"><span class="gallery-overlay-content">Artisan Croissants</span></span></button></div></div></div></section><section class="section testimonials" id="reviews"><div class="container"><div class="section-header fade-in"><span class="section-subtitle">Sweet words</span><h2 class="section-title">Celebrations <em>remembered</em></h2><div class="divider"><span class="divider-icon">◆</span></div><p class="section-description">Sample testimonials for the website preview; replace with verified customer reviews.</p></div><div class="testimonials-grid"><article class="testimonial-card fade-in"><div class="testimonial-quote">“</div><div class="testimonial-stars" aria-label="5 out of 5 stars">★★★★★</div><p class="testimonial-text">Every detail was beautifully considered, from the delicate frosting to the last delicious bite.</p><div class="testimonial-author"><div class="testimonial-info"><h4>Ananya S.</h4><p>Illustrative review</p></div></div></article><article class="testimonial-card fade-in"><div class="testimonial-quote">“</div><div class="testimonial-stars" aria-label="5 out of 5 stars">★★★★★</div><p class="testimonial-text">A wonderful centrepiece for our celebration. Elegant, thoughtful and absolutely delicious.</p><div class="testimonial-author"><div class="testimonial-info"><h4>Riya M.</h4><p>Illustrative review</p></div></div></article><article class="testimonial-card fade-in"><div class="testimonial-quote">“</div><div class="testimonial-stars" aria-label="5 out of 5 stars">★★★★★</div><p class="testimonial-text">The design was exactly the kind of understated luxury we wanted for our special day.</p><div class="testimonial-author"><div class="testimonial-info"><h4>Arjun K.</h4><p>Illustrative review</p></div></div></article></div></div></section><section class="section contact" id="contact"><div class="container"><div class="section-header fade-in"><span class="section-subtitle">Come say hello</span><h2 class="section-title">Let’s make something <em>beautiful</em></h2><div class="divider"><span class="divider-icon">◆</span></div><p class="section-description">For celebrations, consultations and a little everyday indulgence.</p></div><div class="contact-grid"><div class="contact-info"><h3>Visit our bakery</h3><div class="contact-item"><div class="contact-item-icon"><i class="fas fa-map-marker-alt"></i></div><div class="contact-item-content"><h4>Address</h4><p id="addressText">Address to be confirmed</p></div></div><div class="contact-item"><div class="contact-item-icon"><i class="fas fa-phone"></i></div><div class="contact-item-content"><h4>Phone & WhatsApp</h4><p id="phoneText">Contact number to be confirmed</p></div></div><div class="contact-buttons"><button class="btn btn-dark contact-wa"><i class="fab fa-whatsapp"></i> WhatsApp enquiry</button><a class="btn btn-gold" href="#order">Design a cake</a></div></div><div class="contact-map" id="mapBox"><p><i class="fas fa-map-marker-alt"></i><br>Bakery map will appear here once the location is configured.</p></div></div><div class="instagram-feed"><h3><i class="fab fa-instagram"></i> From our kitchen</h3><p class="instagram-feed-subtitle">Instagram-style gallery preview</p><div class="instagram-grid"><button class="instagram-item photo-open" aria-label="View Royal Wedding Cake"><img loading="lazy" src="https://images.unsplash.com/photo-1535254973040-607b474cb50d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Royal Wedding Cake"></button><button class="instagram-item photo-open" aria-label="View Chocolate Dream Cake"><img loading="lazy" src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Chocolate Dream Cake"></button><button class="instagram-item photo-open" aria-label="View Rose Garden Cake"><img loading="lazy" src="https://images.unsplash.com/photo-1535141192574-5d4897c12636?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Rose Garden Cake"></button><button class="instagram-item photo-open" aria-label="View Luxury Cupcakes"><img loading="lazy" src="https://images.unsplash.com/photo-1587668178277-295251f900ce?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Luxury Cupcakes"></button><button class="instagram-item photo-open" aria-label="View French Macarons"><img loading="lazy" src="https://images.unsplash.com/photo-1550617931-e17a7b70dce2?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="French Macarons"></button><button class="instagram-item photo-open" aria-label="View Strawberry Celebration"><img loading="lazy" src="https://images.unsplash.com/photo-1562440499-64c9a111f713?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Strawberry Celebration"></button></div><p class="demo-note" id="instaLink">Live Instagram account not configured.</p></div></div></section>
+<footer class="footer"><div class="container"><div class="footer-grid"><div class="footer-brand"><h3>Qwen <span>Cake Bakery</span></h3><p>Crafted with love. Baked to perfection. A little luxury for every celebration.</p></div><div class="footer-col"><h4>Explore</h4><ul><li><a href="#about">Our story</a></li><li><a href="#cakes">Signature cakes</a></li><li><a href="#gallery">Gallery</a></li></ul></div><div class="footer-col"><h4>Celebrate</h4><ul><li><a href="#order">Custom orders</a></li><li><a href="#contact">Contact us</a></li><li><a href="#reviews">Testimonials</a></li></ul></div><div class="footer-col"><h4>Made for you</h4><p>Discover a cake as unique as your occasion.</p><a href="#order" class="btn btn-gold" style="margin-top:1rem">Order enquiry</a></div></div><div class="footer-bottom"><span>© <span id="year"></span> Qwen Cake Bakery</span><span>Artisan patisserie · Website preview</span></div></div></footer>
+<button class="whatsapp-float contact-wa" aria-label="WhatsApp enquiry"><i class="fab fa-whatsapp"></i> Chat with us</button><button class="scroll-top" id="scrollTop" aria-label="Scroll to top"><i class="fas fa-arrow-up"></i></button><dialog id="modal"><button class="dialog-close" aria-label="Close">×</button><div id="modalBody"></div></dialog>
+<script src="config.js"></script><script src="app.js"></script></body></html>
